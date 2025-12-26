@@ -1,0 +1,21 @@
+```json
+{
+  "motivation": "The motivation stems from the need to address weak instances of the Ring-LWE problem and explore alternative number fields beyond the commonly used power-of-two cyclotomic number fields. While existing Ring-LWE hardness results apply to any number field, the most common instantiations using power-of-two cyclotomic fields lead to inflexibility in system parameters, often requiring a doubling of lattice dimension to increase security. There is also a conjecture about whether the Ring-LWE problem could be parameterized by other number fields for cryptographic applications, diversifying security assumptions and enabling constructions of algebraic lattices with additional factors on embedding coordinates.",
+  "method": "The method involves extending the Ring-LWE problem by replacing the canonical embedding with twisted embeddings, defining a new class of problems called Twisted Ring-LWE. This approach uses twisted embeddings to realize algebraic lattices. The security of Twisted Ring-LWE is demonstrated through security reductions from the original Ring-LWE problem in both search and decision forms. The approximation factors in the worst-case to average-case reductions from hard lattice problems (like SIVP) are recomputed, considering the new twist factor. Additionally, the work extends results on spherical Gaussian sampling by Ducas and Durmus to the proposed class of lattices under certain restrictions, focusing on algebraic realizations of Z^n-lattices.",
+  "contributions": [
+    "Extended the Ring-LWE class of problems to include more general algebraic constructions of lattices that allow additional factors on the embedding coordinates by replacing the canonical embedding with twisted embeddings.",
+    "Defined the class of problems Twisted Ring-LWE.",
+    "Proved that Twisted Ring-LWE is at least as secure as Ring-LWE by providing a security reduction from Ring-LWE to Twisted Ring-LWE in both search and decision forms.",
+    "Showed that the twist factor does not affect the asymptotic approximation factors in the worst-case to average-case reductions from hard lattice problems (like SIVP to DGS and DGS to Ring-LWE).",
+    "Demonstrated that Twisted Ring-LWE maintains the consolidated hardness guarantee of Ring-LWE and increases the existing scope of algebraic lattices that can be considered for cryptographic applications.",
+    "Expanded on the results of Ducas and Durmus regarding spherical Gaussian distributions to the proposed class of lattices under certain restrictions, showing that sampling from a spherical Gaussian distribution can be done directly in the respective number field while maintaining its format and standard deviation when seen in R^n via twisted embeddings."
+  ],
+  "experiments": {
+    "setup": null,
+    "baseline": null,
+    "metrics": null,
+    "key_results": null
+  },
+  "conclusion": "The paper successfully introduced The Twisted Ring-LWE Problem as an extension to the Ring-LWE class, utilizing twisted embeddings instead of the canonical embedding. It proved that this new problem is as secure as the original Ring-LWE by providing security reductions for both search and decision variants. This extension broadens the scope of algebraic lattices usable in lattice-based cryptosystems, including those allowing additional factors on embedding coordinates. The work also demonstrated efficient and secure spherical Gaussian sampling in KR for parameter rings leading to rotated Z^n-lattices via twisted embeddings, generalizing previous results. An analysis of instantiating Ring-LWE over maximal real subfields of p-th cyclotomic number fields for public-key cryptosystems indicated that while it offers security at desired dimensions and diversifies security assumptions, representing field elements as residue polynomials modulo the defining polynomial might be impractical due to the exponential growth of coefficients' modulus."
+}
+```

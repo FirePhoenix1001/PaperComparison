@@ -23,9 +23,5 @@ def initialization(pdf_path):
     pdf = f.read()
   
   response = initialization_gemini(prompt, pdf)
-  
-  base_name = os.path.splitext(os.path.basename(pdf_path))[0]  
-  with open(f"data/{base_name}.txt", "w", encoding="utf-8") as file:
-    file.write(response)
     
   return response

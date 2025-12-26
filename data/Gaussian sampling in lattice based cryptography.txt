@@ -1,0 +1,19 @@
+```json
+{
+  "motivation": "Modern lattice-based cryptosystems require sampling from discrete Gaussian distributions. Efficient sampling from discrete Gaussians plays a crucial role in the performance of these primitives, as computing probabilities requires at least 100-bit precision, which can significantly affect sampling performance on personal computers and make implementation impractical on constrained devices. The goal is to survey these algorithms and assess their practical performance to identify best candidates for implementation.",
+  "method": "The paper reviews lattice-based cryptographic schemes and collects their requirements for sampling from discrete Gaussians. It then surveys the algorithms implementing such sampling and assesses their practical performance.",
+  "contributions": [
+    "Review of lattice-based schemes and their requirements for sampling from discrete Gaussians.",
+    "Survey of algorithms for implementing discrete Gaussian sampling.",
+    "Assessment of the practical performance of these sampling algorithms.",
+    "Drawing conclusions regarding the best candidates for implementation on different platforms in the typical parameter range."
+  ],
+  "experiments": {
+    "setup": null,
+    "baseline": null,
+    "metrics": null,
+    "key_results": null
+  },
+  "conclusion": "The parameters of the discrete Gaussian distribution heavily impact sampler performance. Most recent and efficient lattice-based schemes utilize Gaussian parameters in the range of s ∈ [10, 700] and typically require sampling from distributions with one or two fixed centers. While the Knuth-Yao algorithm is generally the fastest, it demands the most memory, though its consumption can be reduced. For small parameters and constrained devices with some memory (1-2 kbyte), Knuth-Yao is a suitable choice. If the Gaussian parameter is at the higher end or memory is severely constrained, the Ziggurat algorithm or Algorithm D are the best alternatives, depending on the device's floating-point capabilities."
+}
+```

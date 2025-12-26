@@ -1,0 +1,19 @@
+```json
+{
+  "motivation": "The paper is motivated by the need to efficiently compute inner-products homomorphically over the ring Zp for small modulus p, which is desirable from both security and efficiency perspectives in lattice-based cryptography. Previous works, particularly those relying on Barrington's theorem to convert circuits into branching programs, incurred significant efficiency loss due to the massive overhead and resulting large polynomial modulus and running times, making them mainly of theoretical interest and impacting the LWE assumption's strength.",
+  "method": "The core method involves directly expressing the computation of inner-products over Zp (for small p = poly(λ)) as a special form of branching program, rather than indirectly via Barrington's theorem. This is achieved by representing elements in Zp as unit vectors in {0, 1}P, allowing modulo p additions to be computed as a specific type of width-p branching program that performs matrix multiplications. This technique leverages the 'quasi-additive' error growth of GSW homomorphic multiplication, leading to a short polynomial length (≈ O(λ log λ)) branching program.",
+  "contributions": [
+    "Development and formalization of a set of tools to efficiently compute inner-products homomorphically over the ring Zp for small modulus p, enabling the use of smaller modulus sizes in lattice-based cryptographic primitives.",
+    "Proposal of new attribute-based encryption (ABE) schemes with improved efficiency for several useful predicates in NC¹, achieving polynomially small modulus size without relying on super-polynomial modulus or Barrington's theorem.",
+    "Proposal of a new tightly secure identity-based encryption (IBE) scheme from lattices with small polynomial modulus, which achieves much better efficiency compared to previous constructions (e.g., Boyen and Li) by assuming the security of a special type of pseudorandom function (PRF) by Boneh et al.",
+    "Proposal of a tightly (adaptively) secure signature scheme based on poly-LWE, which is more efficient than prior works by avoiding the overhead of Barrington's theorem and using the Boneh et al. PRF."
+  ],
+  "experiments": {
+    "setup": null,
+    "baseline": null,
+    "metrics": null,
+    "key_results": null
+  },
+  "conclusion": "The paper successfully develops tools for efficient homomorphic computation of inner-products over small rings, leading to more efficient and secure lattice-based cryptographic primitives. Specifically, it yields new ABE schemes for NC¹ predicates with polynomially small modulus and a tightly secure IBE scheme with significantly improved efficiency. The proposed technique also enables a tightly secure signature scheme. The authors believe this technique is general enough to optimize other cryptographic primitives and suggest investigating further applications as future work."
+}
+```
