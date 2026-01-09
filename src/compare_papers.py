@@ -1,5 +1,3 @@
-from gemini import compare_gemini
-
 template = """[SYSTEM]
 You are a "segment-level conceptual overlap scorer." Your job is NOT to summarize, NOT to judge quality, and NOT to make a legal plagiarism determination. Your job is: strictly following <CONFIG_JSON>, evaluate the conceptual overlap between two studies/texts for each aligned segment (motivation, method, etc.), then output per-segment scores and an overall weighted score.
 
@@ -80,7 +78,44 @@ Paste the ORIGINAL JSON configuration here, verbatim, with zero edits.
   "evidence_limit_disclosure": "Name at least one insufficient-evidence area (e.g., missing method detail, unclear metrics)."
 }}"""
 
+# ⚠️ 這裡填入你需要的 CONFIG_JSON 內容
+CONFIG_JSON = """
+{
+  "segment_order": ["motivation", "method", "contributions", "experiments", "setup", "baseline", "metrics", "key results", "conclusion"],
+  "overlap_event_protocol": { "min_dimensions_per_event": 1 },
+  "overall_score": "weighted_average"
+}
+"""
+
+import re
+import gemini  # 統一導入模組
+
+def clean_json_text(text: str) -> str:
+    """ 強效清洗：定位 '{' 與 '}' 擷取純 JSON """
+    if not text: return ""
+    text = re.sub(r"```(?:json)?", "", text).strip()
+    try:
+        start_index = text.find('{')
+        end_index = text.rfind('}')
+        if start_index != -1 and end_index != -1:
+            text = text[start_index : end_index + 1]
+    except Exception:
+        pass
+    return text
+
 def compare_papers(summary1: str, summary2: str):
-    prompt = template.format(summary1=summary1, summary2=summary2)
-    response = compare_gemini(prompt)
-    return response
+    """
+    執行兩份論文的比對
+    """
+    # 1. 注入 Prompt
+    full_prompt = template.format(
+        summary1=summary1, 
+        summary2=summary2,
+        config_json=CONFIG_JSON
+    )
+    
+    # 2. 呼叫 gemini 模組內部的比對函式
+    response = gemini.compare_gemini(full_prompt)
+    
+    # 3. 清洗並回傳
+    return clean_json_text(response)
